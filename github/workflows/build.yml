@@ -1,0 +1,30 @@
+name: Build PS Vita VPK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure and Build VPK
+        run: |
+          mkdir build
+          cd build
+          cmake ..
+          make
+
+      - name: Upload VPK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FRL_JDM_Vita
+          path: build/FRL_JDM_Vita.vpk
+          
